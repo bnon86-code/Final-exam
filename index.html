@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>توزيع الطالبات على اللجان - المتوسطة الأولى والثانية خبر</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --teal: #2a7d7d;
+    --teal-light: #3a9a9a;
+    --teal-pale: #e8f5f5;
+    --teal-soft: #c5e4e4;
+    --gold: #b8860b;
+    --gold-light: #d4a017;
+    --white: #ffffff;
+    --gray-100: #f7fafa;
+    --gray-200: #eef4f4;
+    --gray-500: #6b8f8f;
+    --gray-700: #3d5f5f;
+    --text: #1a3535;
+  }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--gray-100);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(160deg, #1a4a4a 0%, #2a7d7d 55%, #3aadad 100%);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 320px; height: 320px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -40px;
+    width: 260px; height: 260px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 28px 24px 8px;
+    position: relative; z-index: 2;
+  }
+
+  .logo-moe {
+    width: 64px;
+    height: 64px;
+    background: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    flex-shrink: 0;
+  }
+
+  .logo-moe img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .hero-school-info {
+    text-align: center;
+  }
+
+  .hero-school-name {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: white;
+    line-height: 1.3;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+
+  .hero-school-name span {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 600;
+    opacity: 0.88;
+    margin-top: 2px;
+  }
+
+  .hero-sub {
+    text-align: center;
+    padding: 10px 24px 28px;
+    position: relative; z-index: 2;
+  }
+
+  .hero-sub p {
+    color: rgba(255,255,255,0.8);
+    font-size: 0.88rem;
+    font-weight: 400;
+  }
+
+  .hero-sub strong {
+    color: #a8e0d8;
+    font-weight: 700;
+  }
+
+  /* SEARCH AREA */
+  .search-wrap {
+    background: white;
+    border-radius: 20px 20px 0 0;
+    margin-top: -16px;
+    position: relative; z-index: 3;
+    padding: 28px 20px 20px;
+    box-shadow: 0 -4px 24px rgba(42,125,125,0.08);
+  }
+
+  .search-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 10px 8px;
+    border: 2px solid var(--teal-soft);
+    background: var(--teal-pale);
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--teal);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tab-btn.active {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: white;
+  }
+
+  .search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 14px 50px 14px 18px;
+    border: 2px solid var(--teal-soft);
+    border-radius: 12px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    color: var(--text);
+    background: var(--gray-100);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-input:focus { border-color: var(--teal); background: white; }
+
+  .search-icon {
+    position: absolute;
+    right: 14px;
+    color: var(--teal);
+    font-size: 1.2rem;
+    pointer-events: none;
+  }
+
+  /* COMMITTEE SELECTOR */
+  .committee-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .comm-btn {
+    padding: 10px 4px;
+    border: 2px solid var(--teal-soft);
+    background: var(--gray-100);
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--gray-700);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .comm-btn:hover { border-color: var(--teal); color: var(--teal); }
+  .comm-btn.active { background: var(--teal); border-color: var(--teal); color: white; }
+
+  .floor-label {
+    font-size: 0.75rem;
+    display: block;
+    opacity: 0.8;
+    font-weight: 400;
+    margin-top: 2px;
+  }
+
+  /* RESULTS */
+  .results-area {
+    padding: 0 16px 32px;
+  }
+
+  .results-header {
+    padding: 18px 4px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .results-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--teal);
+  }
+
+  .results-count {
+    font-size: 0.82rem;
+    color: var(--gray-500);
+    background: var(--teal-pale);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+
+  /* COMMITTEE CARD */
+  .comm-card {
+    background: white;
+    border-radius: 16px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(42,125,125,0.07);
+    border: 1px solid var(--teal-soft);
+  }
+
+  .comm-card-header {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-light) 100%);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .comm-card-title {
+    color: white;
+    font-size: 1rem;
+    font-weight: 900;
+  }
+
+  .comm-card-badge {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    border-radius: 8px;
+    padding: 4px 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .comm-card-location {
+    background: rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.9);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 6px 18px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .student-list {
+    padding: 4px 0;
+  }
+
+  .student-row {
+    display: flex;
+    align-items: center;
+    padding: 11px 18px;
+    border-bottom: 1px solid var(--gray-200);
+    gap: 14px;
+    transition: background 0.15s;
+  }
+
+  .student-row:last-child { border-bottom: none; }
+  .student-row:hover { background: var(--teal-pale); }
+  .student-row.highlight { background: #fff8e1; }
+
+  .seat-num {
+    width: 38px;
+    height: 38px;
+    background: var(--teal-pale);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.88rem;
+    font-weight: 900;
+    color: var(--teal);
+    flex-shrink: 0;
+  }
+
+  .student-info { flex: 1; }
+
+  .student-name {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .student-class {
+    font-size: 0.76rem;
+    color: var(--gray-500);
+    font-weight: 400;
+    margin-top: 2px;
+  }
+
+  /* EMPTY */
+  .empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--gray-500);
+  }
+
+  .empty-icon { font-size: 2.5rem; margin-bottom: 12px; }
+  .empty-text { font-size: 0.95rem; font-weight: 600; }
+
+  /* HIDDEN */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--gray-500);
+    font-size: 0.78rem;
+    border-top: 1px solid var(--gray-200);
+    background: white;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-top">
+    <div class="logo-moe">
+      <!-- Ministry of Education Logo SVG -->
+      <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg">
+        <g fill="#2a7d7d">
+          <circle cx="20" cy="20" r="8"/><circle cx="40" cy="20" r="7"/><circle cx="58" cy="20" r="6"/>
+          <circle cx="75" cy="20" r="5"/><circle cx="90" cy="20" r="4.5"/>
+          <circle cx="15" cy="38" r="7"/><circle cx="35" cy="38" r="6.5"/><circle cx="53" cy="38" r="5.5"/>
+          <circle cx="70" cy="38" r="4.5"/>
+        </g>
+        <g fill="#3aadad">
+          <circle cx="110" cy="20" r="4.5"/><circle cx="126" cy="20" r="5"/><circle cx="144" cy="20" r="6"/>
+          <circle cx="163" cy="20" r="7"/><circle cx="183" cy="20" r="8"/>
+          <circle cx="130" cy="38" r="4.5"/><circle cx="148" cy="38" r="5.5"/>
+          <circle cx="166" cy="38" r="6.5"/><circle cx="186" cy="38" r="7"/>
+        </g>
+        <text x="100" y="105" text-anchor="middle" font-family="Cairo,Arial" font-size="28" font-weight="bold" fill="#1a4a4a">وزارة</text>
+        <text x="100" y="135" text-anchor="middle" font-family="Cairo,Arial" font-size="28" font-weight="bold" fill="#1a4a4a">التعليم</text>
+        <text x="100" y="160" text-anchor="middle" font-family="Arial" font-size="12" fill="#3aadad">Ministry of Education</text>
+      </svg>
+    </div>
+    <div class="hero-school-info">
+      <div class="hero-school-name">
+        المتوسطة الأولى والثانية
+        <span>الخبر — المنطقة الشرقية</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-sub">
+    <p>توزيع الطالبات على لجان الاختبارات <strong>الفصل الدراسي الثاني</strong></p>
+    <p style="margin-top:10px;font-size:0.95rem;color:#a8e0d8;font-weight:700;font-style:italic;">✨ ثقي بنفسك.. أنتِ أقوى مما تتخيلين ✨</p>
+    <p style="margin-top:6px;font-size:0.78rem;opacity:0.75;">اجتهدي واتوكلي على الله، النجاح حليفة المثابرة</p>
+    <div style="margin-top:14px;display:flex;gap:24px;justify-content:center;border-top:1px solid rgba(255,255,255,0.15);padding-top:12px;">
+      <div style="text-align:center;">
+        <div style="font-size:0.7rem;color:rgba(255,255,255,0.6);margin-bottom:2px;">مديرة المدرسة</div>
+        <div style="font-size:0.85rem;font-weight:700;color:white;">نورة بنت محمد العتيبي</div>
+      </div>
+      <div style="width:1px;background:rgba(255,255,255,0.2);"></div>
+      <div style="text-align:center;">
+        <div style="font-size:0.7rem;color:rgba(255,255,255,0.6);margin-bottom:2px;">وكيلة المدرسة</div>
+        <div style="font-size:0.85rem;font-weight:700;color:white;">بنان بنت مريح عسيري</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="search-wrap">
+  <div class="search-tabs">
+    <button class="tab-btn active" onclick="switchTab('name')">🔍 البحث بالاسم</button>
+    <button class="tab-btn" onclick="switchTab('comm')">🏫 اختيار اللجنة</button>
+  </div>
+
+  <!-- Name search panel -->
+  <div id="namePanel" class="panel active">
+    <div class="search-box">
+      <input type="text" class="search-input" id="nameInput" placeholder="اكتبي اسمك هنا..." oninput="searchByName()">
+      <span class="search-icon">🔍</span>
+    </div>
+  </div>
+
+  <!-- Committee selector panel -->
+  <div id="commPanel" class="panel">
+    <div class="committee-grid" id="commGrid"></div>
+  </div>
+</div>
+
+<div class="results-area" id="resultsArea">
+  <div class="empty-state">
+    <div class="empty-icon">📋</div>
+    <div class="empty-text">ابحثي باسمك أو اختاري اللجنة لعرض النتائج</div>
+  </div>
+</div>
+
+<div class="footer">
+  إدارة تعليم الشرقية · مكتب تعليم الخبر · المتوسطة الأولى والثانية خبر
+</div>
+
+<script>
+// ===== DATA =====
+const allData = [
+  // اللجنة الأولى - أول متوسط - الدور الأول
+  {committee:1, floor:'الدور الأول', grade:'الأول المتوسط', students:[
+    {seat:1,name:'ابتهال نائف علي زين'},{seat:2,name:'أثير بنت عمار بن محمد العايش'},{seat:3,name:'أريج فهد علي العمودي'},
+    {seat:4,name:'الاء اديب نصر يسلم'},{seat:5,name:'امجاد سالم محمد القرشي'},{seat:6,name:'امنه عبدالله سالم باجبير'},
+    {seat:7,name:'آيات بنت محمد بن علي العوفي'},{seat:8,name:'آيه بنت محمد بن علي العوفي'},{seat:9,name:'ايه عادل الحاج العبيد'},
+    {seat:10,name:'براءه فارس محسن يحي الغويدي'},{seat:11,name:'بيلسان جمال غالب النهدي'},{seat:12,name:'تولاي عمر عبدالحافظ الحته'},
+    {seat:13,name:'جمانه أحمد محسن الخليفي'},{seat:14,name:'جوان مصطفى جمال باخشب'},{seat:15,name:'جواهر عامر محمود الرحال'},
+    {seat:16,name:'جويرية رامي حمام الباز'},{seat:17,name:'حلا بنت سعود بن فضي العنزي'},{seat:18,name:'حلا محمد صابر الحمصي'},
+    {seat:19,name:'خلود وليد محمد هيثم احمد'},{seat:20,name:'ديمه قتيبة عبده قائد'},{seat:21,name:'ربى محمد محمد العديني'},
+    {seat:22,name:'رند ميسور فايق عمر'}
+  ]},
+  // اللجنة الثانية - أول متوسط - الدور الأول
+  {committee:2, floor:'الدور الأول', grade:'الأول المتوسط', students:[
+    {seat:23,name:'رهف ماجد عطاف'},{seat:24,name:'رهف مختار علي'},{seat:25,name:'روان بنت حمد عوض العيسى'},
+    {seat:26,name:'رودينا حسنى على الشرقاوي'},{seat:27,name:'رودينا عبدالحميد عبدالمنعم طايل'},{seat:28,name:'ريتال جمال عبده'},
+    {seat:29,name:'ريم حسن عثمان الحسن'},{seat:30,name:'ريماس مبارك فؤاد الهاجري'},{seat:31,name:'ريماس هشام علي الدعيس'},
+    {seat:32,name:'ريناد عبدالله عمر بن زقر'},{seat:33,name:'ساره سالم محمد القرشي'},{seat:34,name:'ساره علي محمد القماسي'},
+    {seat:35,name:'سجى اديب عيس سعيد'},{seat:36,name:'عائشه فخر الدين يحيى باعباد'},{seat:37,name:'غزل سليم راتب عبدالرحمن'},
+    {seat:38,name:'فاطمه صالح العوشاء النسي'},{seat:39,name:'فرح فيصل محمد النجار'},{seat:40,name:'فوزيه سالم عمر بابراهيم'},
+    {seat:41,name:'لين ايمن الطاهر الصديق'},{seat:42,name:'مريم بنت هاني الحويجي'},{seat:43,name:'نوف عبدالسلام ناجي علي زيد'},
+    {seat:44,name:'وتين بنت طلال بن حسن الزهراني'}
+  ]},
+  // اللجنة الثالثة - أول متوسط - الدور الأول
+  {committee:3, floor:'الدور الأول', grade:'الأول المتوسط', students:[
+    {seat:1,name:'اروى محمد احمد محمد عطيه'},{seat:2,name:'أسماء وليد صالح محمد الزوبه'},{seat:3,name:'اغاتا جوان كاظم كانو'},
+    {seat:4,name:'الاء محمد صالح الجيلاني'},{seat:5,name:'الجازيه خالد علي الجابري'},{seat:6,name:'الشيماء صلاح محسن'},
+    {seat:7,name:'الفائزة عمر يسلم بن عقيل'},{seat:8,name:'امنه محمد مصطفى سعيد'},{seat:9,name:'امنه عبدالله يحي بلحباك'},
+    {seat:10,name:'آيه الفاتح حسن عبدالمجيد فضل'},{seat:11,name:'بيسان عادل رجب محمود'},{seat:12,name:'تاله علي صالح بن منيف'},
+    {seat:13,name:'تولين عبدالقوي سالمين عبدالعزيز'},{seat:14,name:'تولين قاسم محمد الخجا'},{seat:15,name:'تيا زيد احمد غازي منصور'},
+    {seat:16,name:'جمانه وليد عبدالله الحدادي'},{seat:17,name:'جنا خلدون محمد عبدالله محمد'},{seat:18,name:'جود وليد احمد محمود'},
+    {seat:19,name:'جوري خالد احمد ناصر البابكري'},{seat:20,name:'جوري رائد عبدالغني قاسم'},{seat:21,name:'جوري عمر الخطيب'},
+    {seat:22,name:'جوري محمد مقبل عبدالله'},{seat:23,name:'حلا طلال عمر العفيف'},{seat:24,name:'حلا معتصم صلاح الدين أبو سعد'},
+    {seat:25,name:'حلا أبو بكر احمد الجنيدي'},{seat:26,name:'حور العين بهاء الدين طايل حمد'},{seat:27,name:'رزان عامر عبدالأحد روزي'},
+    {seat:28,name:'رغد محسن فضل اليافعي'}
+  ]},
+  // اللجنة الرابعة - أول متوسط - الدور الأول
+  {committee:4, floor:'الدور الأول', grade:'الأول المتوسط', students:[
+    {seat:29,name:'رغد محمد فتحي محمد عوض'},{seat:30,name:'رفيده عمرو احمد احمد علام'},{seat:31,name:'رميساء محمد عطيه جاد الله'},
+    {seat:32,name:'رنا صالح ثابت يوسف'},{seat:33,name:'رهف عبدالقاهر حامد عبدالسلام'},{seat:34,name:'ريتال علاء عبدالقادر السعيد'},
+    {seat:35,name:'ريم خالد محمد عبدالرب عبدالقوي'},{seat:36,name:'ريما وليد عبدالهادي أبو زيد'},{seat:37,name:'زينه إبراهيم محمد سليم'},
+    {seat:38,name:'سارة بنت عرفات بن محمد الأسمري'},{seat:39,name:'ساره محمد احمد هبه سعيد'},{seat:40,name:'سعده امين مسعد عبده المنتصر'},
+    {seat:41,name:'سلسبيل محمد احمد قايد ناجي'},{seat:42,name:'سلسبيلا بنت عبدالله بن علي المخدم'},{seat:43,name:'سهام فادي ناهض عوده'},
+    {seat:44,name:'شادن بنت عبدالرحمن العماني'},{seat:45,name:'شموخ عبدالله فيصل النهدي'},{seat:46,name:'شموخ مختار عائض بن نهيد'},
+    {seat:47,name:'شهرة سالم مبروك بن نهيد'},{seat:48,name:'شيماء عبدالله علي الشبيبي'},{seat:49,name:'صبا ثامر حسن نواس'},
+    {seat:50,name:'عائشة بنت ناصر بن حمد المنصور'},{seat:51,name:'عائشه سالم احمد الهميمي'},{seat:52,name:'عبير محمد الكشتو'},
+    {seat:53,name:'عسل عبدالعزيز علي فتح الله'},{seat:54,name:'فاتنه رامي احمد العقاد'},{seat:55,name:'فاطمة عبدالله مصطفى الحبيشي'},
+    {seat:56,name:'فاطمة محمد سعيد ميباري'}
+  ]},
+  // اللجنة الخامسة - أول متوسط - الدور الأول
+  {committee:5, floor:'الدور الأول', grade:'الأول المتوسط', students:[
+    {seat:57,name:'فاطمة مصطفى عبدالجابر حسين'},{seat:58,name:'فاطمه بنت احمد بن معتوق الصالح'},{seat:59,name:'كادي فائز سالم صالح بن حيدره'},
+    {seat:60,name:'كيان صلاح حسن البعداني'},{seat:61,name:'لارين نائل دلله'},{seat:62,name:'لجين ماجد عبدالله العودي'},
+    {seat:63,name:'لمار شادي محمود خاروف'},{seat:64,name:'لمى طارق خميس بن نهيد'},{seat:65,name:'ليان عماد مطاوع كريزم'},
+    {seat:66,name:'ليان محمد احمد المحضار'},{seat:67,name:'ليان مراد عطالله أبوسل'},{seat:68,name:'لين علي صالح علي داود'},
+    {seat:69,name:'مرام فؤاد حسن علي حباجه'},{seat:70,name:'مروة عزيز الله عبدالعزيز خان'},{seat:71,name:'مريم محيا هشام هنداوي'},
+    {seat:72,name:'مها مازن مبارك بن ربيد'},{seat:73,name:'نور بنت محمد بن حبيب المهناء'},{seat:74,name:'نور محمد طه أبو السعود'},
+    {seat:75,name:'نور مروان علي عبدالرب'},{seat:76,name:'نورين محمد مصطفى السيد'},{seat:77,name:'نوف حسن صالح القسيمي'},
+    {seat:78,name:'نوى حمد صالح العيسائي'},{seat:79,name:'وسام بنت احمد بن عبدالعزيز الملحم'},{seat:80,name:'وسن تركي صالح باعاصم'},
+    {seat:81,name:'وفاء عادل صالح سالم'},{seat:82,name:'يارا احمد السيد منير'},{seat:83,name:'ياسمين يعقوب علي قايد منصر'}
+  ]},
+  // اللجنة السادسة - ثاني متوسط - الدور الثاني
+  {committee:6, floor:'الدور الثاني', grade:'الثاني المتوسط', students:[
+    {seat:1,name:'أريج محمد عبدالله صالح عبدالرب'},{seat:2,name:'أسماء مروان علي عيدالرب'},{seat:3,name:'أسماء واصل احمد عباس'},
+    {seat:4,name:'الاء محمد محمد الجابري'},{seat:5,name:'الغميصاء محمد احمد راملي'},{seat:6,name:'ألين رشاد أحمد المخلافي'},
+    {seat:7,name:'بيان أحمد أمين شعلان'},{seat:8,name:'تالين غالب أحمد الاشولي'},{seat:9,name:'تالين مراد منصور حمام'},
+    {seat:10,name:'تيا محمد احمد الحمامى'},{seat:11,name:'جنى احمد محمد عبدالغفار سالم'},{seat:12,name:'جود ياسين سيف نعمان'},
+    {seat:13,name:'جوري مروان فايز البحيصي'},{seat:14,name:'حلا مبارك سالم بامنقاء'},{seat:15,name:'حنين الرشيد بكرى علي'},
+    {seat:16,name:'ربى عمر احمد الخنبشي'},{seat:17,name:'رزان فيصل حسن العمودي'},{seat:18,name:'رقية عفيف'},
+    {seat:19,name:'رنا محمد عبدالغني عبدالغني'},{seat:20,name:'رند عبدالمختار علي محمد زايد'},{seat:22,name:'ريتاج مختار مهيوب احمد'},
+    {seat:23,name:'ريتاج معين علي احمد'},{seat:24,name:'ريتال بنت عبدالمعين بن صالح ناصر'},{seat:25,name:'ريفان ماهر فرج الكثيري'},
+    {seat:26,name:'ريم مختار عمر سعيد عبدالرب'},{seat:27,name:'ريماس صالح حسين صالح محمد'},{seat:28,name:'زليخة بنت فيروز بن علي المولد'},
+    {seat:29,name:'ساجدة بنت محمد الباش'},{seat:30,name:'ساندي محمد غزوان منكش'},{seat:31,name:'سلمى صالح سالم مديحج'},
+    {seat:32,name:'شام مصعب حداد'},{seat:33,name:'شمس مارسيل محمد شايف علي'},{seat:34,name:'شهد مبروك يسلم بن نهيد'},
+    {seat:35,name:'شيخة حمد عوض الكثيري'},{seat:36,name:'صفاء زين سالم العولقي'},{seat:37,name:'صمود أنور حسين عبدالقوي العياشي'},
+    {seat:38,name:'علياء محمد بيومي عبدالنبى باشا'},{seat:39,name:'غدون بنت محمد بن خلف القرني'},{seat:40,name:'غلا طلال عمر العفيف'}
+  ]},
+  // اللجنة السابعة - ثاني متوسط - الدور الثاني
+  {committee:7, floor:'الدور الثاني', grade:'الثاني المتوسط', students:[
+    {seat:41,name:'غنى عبدالفتاح صادق عوده'},{seat:42,name:'فاطمه محمد عبده سعيد محمد'},{seat:43,name:'فجر سالمين جعفر منيباري'},
+    {seat:44,name:'فخر منير محمد سالم الاتاسي'},{seat:45,name:'قمر طارق محمد حسين حابس'},{seat:46,name:'لانا ماجد حسن العمودي'},
+    {seat:47,name:'لانا محمد جمال سعيد عبدالعظيم'},{seat:48,name:'لمار بسام حمود شرف'},{seat:49,name:'ليان شريف السيد إبراهيم خليل'},
+    {seat:50,name:'ليان صالح مثنى عمر'},{seat:51,name:'ليدياء علاء الزعبي'},{seat:52,name:'لين توفيق محمد اليوسفي'},
+    {seat:53,name:'لين جمال أسامه السباعي'},{seat:54,name:'ماريا فارس حميد محمد سعد'},{seat:55,name:'مايا نبيل محمد مداراتي'},
+    {seat:56,name:'مروه عبدالمحمود مصطفى محمود'},{seat:57,name:'مريم نجيب محمد عبده حسن'},{seat:58,name:'مها وسيم إبراهيم الخطيب'},
+    {seat:59,name:'ميرة مروان القصار'},{seat:60,name:'نهال ماجد احمد باظفر'},{seat:61,name:'نور أنور حافظ منصور'},
+    {seat:62,name:'نورا زيد عبدالناصر جابر'},{seat:63,name:'هاجر ثابت عمر باهيصمي'},{seat:64,name:'هياء ثابت عمر باهيصمي'},
+    {seat:65,name:'وعد فؤاد حمود المليكي'},{seat:66,name:'ولاء توفيق محمد عبدالسلام'}
+  ]},
+  // اللجنة الثامنة - ثاني متوسط - الدور الثاني
+  {committee:8, floor:'الدور الثاني', grade:'الثاني المتوسط', students:[
+    {seat:1,name:'أبرار مروان سعيد حسن علي'},{seat:2,name:'اريام عبدالله حسن الشيوري'},{seat:3,name:'اسراء السماني الطيب السماني'},
+    {seat:4,name:'المى خالد الطباع'},{seat:5,name:'الين راجي عبدالكريم سموري'},{seat:6,name:'الين عبدالله علي شريان'},
+    {seat:7,name:'أماني جمال صالح أبو شامه'},{seat:8,name:'أماني عبدالعايم حميد الصوفي'},{seat:9,name:'امل جمال حسين أبو شامه'},
+    {seat:10,name:'بسمه محمد ظاهر عبدالحق'},{seat:11,name:'بيان حسن كسر'},{seat:12,name:'تالا محمود طاهر اقطيط'},
+    {seat:13,name:'تاله حسين صالح باطرفي'},{seat:14,name:'تالين محمود طاهر اقطيط'},{seat:15,name:'تسليم معاذ أحمد سليمان زيد'},
+    {seat:16,name:'تسنيم ازهر حمراء'},{seat:17,name:'تولين محمد محمد رشاد حسن'},{seat:18,name:'جمان صهيب عطيه الغول'},
+    {seat:19,name:'جميلة احمد علي المسعودي'},{seat:20,name:'جنى عبدالله حسن عبدالله راشد'},{seat:21,name:'جنى فاتح العرفج العرفج'},
+    {seat:22,name:'جودي محمد ايمن وهاب'},{seat:23,name:'جوري بنت محمد بن حمزه الأنصاري'},{seat:24,name:'حلا احمد عبدالله الشعث'},
+    {seat:25,name:'حنين سالم صالح حيدره'},{seat:26,name:'خوله احمد حسن احمد'},{seat:27,name:'دانه بنت محمد بن علي جريبي'},
+    {seat:28,name:'ديما بنت سامي بن مبارك الدوسري'}
+  ]},
+  // اللجنة التاسعة - ثاني متوسط - الدور الثاني
+  {committee:9, floor:'الدور الثاني', grade:'الثاني المتوسط', students:[
+    {seat:29,name:'رانيا ابوسلهام'},{seat:30,name:'رحمه وائل السيد رشدى'},{seat:31,name:'رغد صالح محمد سعيد النسي'},
+    {seat:32,name:'رقيه محمد علي المصري'},{seat:33,name:'رنا مختار محسن الادريسي'},{seat:34,name:'رهف امين مسعد المنتصر'},
+    {seat:35,name:'ريان انس عباس التوم'},{seat:36,name:'ريم عبدالهني عبداللاه عبدالله'},{seat:37,name:'ريماس محمد مراد'},
+    {seat:38,name:'زينة عبدالكريم لحام'},{seat:39,name:'زينه حسين كمال قشوع'},{seat:40,name:'ساره ساهر احمد أبو دقه'},
+    {seat:41,name:'ساره محمود مصطفى جبريل'},{seat:42,name:'ساره نعمان سالم محمد'},{seat:43,name:'ساره وفدى احمد أبو النصر'},
+    {seat:44,name:'سامية ممدوح إسحاق الحاج'},{seat:45,name:'سديم محمد منير احمد كليب'},{seat:46,name:'سدين مؤيد محمد هماش'},
+    {seat:47,name:'سلمى فاضل حسين النعيمي'},{seat:48,name:'شام عمار فرحات'},{seat:49,name:'شهد عادل محمد العمودي'},
+    {seat:50,name:'ضحى فريد محمد عمر'},{seat:51,name:'غرام صادق فرحان عبدالله نصر'},{seat:52,name:'فرح احمد الجاسم'},
+    {seat:53,name:'لانا عبدالرؤوف الحزوري'},{seat:54,name:'لمار بشير محمد عبدالكريم'},{seat:55,name:'لمار عبدالماجد علي محمد'},
+    {seat:56,name:'لمار لؤي عطوة'}
+  ]},
+  // اللجنة العاشرة - ثاني متوسط - الدور الثاني
+  {committee:10, floor:'الدور الثاني', grade:'الثاني المتوسط', students:[
+    {seat:57,name:'ليان احمد عادل النمر'},{seat:58,name:'ليان عبده حسن محمد'},{seat:59,name:'ليان فيصل شريان قايد'},
+    {seat:61,name:'ليليان بشار وائل الجنيدي'},{seat:62,name:'لين علي سالم المري'},{seat:63,name:'لينه احمد حامد احمد محمد'},
+    {seat:64,name:'مايا وسام طاهر الفقيه'},{seat:65,name:'مريم رازن كلسلي'},{seat:66,name:'مريم رائد هاشم عيد'},
+    {seat:67,name:'مريم فهمي مبارك سهيل'},{seat:68,name:'مضاوي صالح احمد محمد حسن'},{seat:69,name:'ملاك الزير'},
+    {seat:70,name:'ملك رائد إسماعيل مجدلاوي'},{seat:71,name:'ميس سمير السماك'},{seat:72,name:'نجلاء نشوان علي الصيادي'},
+    {seat:73,name:'نسيبه عائد امين حميد'},{seat:74,name:'نورا منذر يوسف عيسى'},{seat:75,name:'نوره عادل عبدون علي'},
+    {seat:76,name:'هناء محمد عمار غازي'},{seat:77,name:'ود علي احمد باطوق'},{seat:78,name:'وريف ادم محمد تراوري'},
+    {seat:79,name:'وفاء محمد نور العبدالرزاق'},{seat:80,name:'يارا حازم جاسر احمد'},{seat:81,name:'يارا ربيع عبدالرضا'},
+    {seat:82,name:'ياسمين ضياء داود داود'},{seat:83,name:'ياسمين يوسف عبدالله القرشي'}
+  ]},
+  // اللجنة الحادية عشر - ثالث متوسط - الدور الثاني
+  {committee:11, floor:'الدور الثاني', grade:'الثالث المتوسط', students:[
+    {seat:1,name:'أسيل قائد عبدالرب الكثيري'},{seat:2,name:'أسيل مارسيل محمد شائف'},{seat:3,name:'أشواق بنت سلامه بن فهد الجميل'},
+    {seat:4,name:'افاق قاسم محمد البيضاني'},{seat:5,name:'الاء خالد محمد باعاصم'},{seat:6,name:'الاء محمد احمد المحضار'},
+    {seat:7,name:'الزهراء عمر يسلم بن عقيل'},{seat:8,name:'آيه فوزي ذياب فارس محمود'},{seat:9,name:'بشاير محمد خميس بن نهيد'},
+    {seat:10,name:'بلسم حسين احمد عكروت'},{seat:11,name:'تالا بنت عبدالعزيز بن ناصر المشرافي'},{seat:12,name:'تاله بنت توفيق بن إبراهيم العبداللطيف'},
+    {seat:13,name:'جنى تركي صالح باعاصم'},{seat:14,name:'جنى سالم ناجي سليم'},{seat:15,name:'جنى سعيد محمد إسماعيل'},
+    {seat:16,name:'جنى عبدالرحمن عبدالله سلطان'},{seat:17,name:'ردينه عمرو احمد علام'},{seat:18,name:'رهف حسين صالح صالح'},
+    {seat:19,name:'رهف صلاح محمد العمري'},{seat:20,name:'رهف علي علي الروني'},{seat:21,name:'ريناد زيد عبدالناصر عبدالرب'},
+    {seat:22,name:'ريناد محمد عبود باعاصم'},{seat:23,name:'ريهام ياسر احمد القاضي'},{seat:24,name:'شريفه عبده علي محمد'},
+    {seat:25,name:'شهد فؤلد حمود المليكي'},{seat:26,name:'عزه عمر الخطيب'}
+  ]},
+  // اللجنة الثانية عشر - ثالث متوسط - الدور الثاني
+  {committee:12, floor:'الدور الثاني', grade:'الثالث المتوسط', students:[
+    {seat:27,name:'عليا عزالدين علي الشبيبي'},{seat:28,name:'عنود رمزي ناجي عبدالله المنصوب'},{seat:29,name:'فاتن وليد نبيل إبراهيم'},
+    {seat:30,name:'فاطمه مروان علي صالح'},{seat:31,name:'فرح بنت محمد بن عبدالله المحارفي'},{seat:32,name:'فلسطين بهاء الدين طايل حمد'},
+    {seat:34,name:'لارا حمير عبدالوارث الحميري'},{seat:35,name:'لمار شوقي محمد قرشي'},{seat:36,name:'ليان بنت عبدالقادر الراجح'},
+    {seat:37,name:'ليان عمر العبيد باظفر'},{seat:38,name:'ليليان نادر خميس النجار'},{seat:39,name:'لين أنور قايد المليكي'},
+    {seat:40,name:'لين بنت علي بن محمد الشهراني'},{seat:41,name:'لين عبدالمختار علي زايد'},{seat:42,name:'لين نجيب عبدالمجيد الهيتار'},
+    {seat:43,name:'لين هاني عبدالله ذخار'},{seat:44,name:'ماريه فؤاد حسن علي حباجه'},{seat:45,name:'نبراس عبدالملك غالب عبدالكريم'},
+    {seat:46,name:'نجوى رامي برغوث'},{seat:47,name:'ندى مسلم إبراهيم الطميزي'},{seat:48,name:'نوارس قاسم محمد البيضاني'},
+    {seat:49,name:'نور عادل سيف العبادي'},{seat:50,name:'هاجر يسري محمد عثمان'},{seat:51,name:'هدى هاني رجب إبراهيم'},
+    {seat:52,name:'وداد صالح عبدالله طرموم'},{seat:53,name:'ياسمين عمر خميس نهيد'}
+  ]},
+  // اللجنة الثالثة عشر - ثالث متوسط - الدور الثاني
+  {committee:13, floor:'الدور الثاني', grade:'الثالث المتوسط', students:[
+    {seat:1,name:'اسراء اديب نصر يسلم'},{seat:2,name:'أسماء فيصل محمد قيقب'},{seat:3,name:'الاء اسامه يحيى محمد زكي'},
+    {seat:4,name:'الاء محمد فؤاد عبدالله'},{seat:5,name:'العنود غسان احمد صالح الشرفي'},{seat:6,name:'الين حسام عبدالمعز الحميري'},
+    {seat:7,name:'أميمة برهان الرفاعي'},{seat:8,name:'تيا حسام الراعي'},{seat:9,name:'جنى بنت فيصل بن مبارك الدوسري'},
+    {seat:10,name:'جنى خالد عبدالله سعيد'},{seat:11,name:'جنى فيصل علواني'},{seat:12,name:'حنين عبدالكريم بركات بارحيم'},
+    {seat:13,name:'حنين محمد حمدالله علي'},{seat:14,name:'حنين محمد حموده حسن'},{seat:15,name:'حياه محمود سليم بدوي أبو عيشه'},
+    {seat:16,name:'خديجه وليد عبدالله الحدادي'},{seat:17,name:'دانه بنت حسين بن علي الناصر'},{seat:18,name:'ربى ساري مصلح سالم الغنيمي'},
+    {seat:19,name:'رزان عبدالله بوبكر العمودي'},{seat:20,name:'رغد بنت نايف بن خضر العطوي'},{seat:21,name:'رغد رائد بشير'},
+    {seat:22,name:'رغد عادل عبدالكريم عبدالعليم'},{seat:23,name:'رفيف طلال محمد مقبل'}
+  ]},
+  // اللجنة الرابعة عشر - ثالث متوسط - الدور الثاني
+  {committee:14, floor:'الدور الثاني', grade:'الثالث المتوسط', students:[
+    {seat:24,name:'رميساء محمد شعبان عباس إبراهيم'},{seat:25,name:'رهف قناف محمد سالم الدبعي'},{seat:26,name:'رهف مجدي نصر محمد خالد'},
+    {seat:27,name:'رهف وسام طاهر الفقيه'},{seat:28,name:'روان عبده علي الجيلاني'},{seat:29,name:'ريان ياسر مصطفى احمد العوض'},
+    {seat:30,name:'ريتال السر محمد عثمان'},{seat:31,name:'ريما مراد سعيد علي'},{seat:32,name:'ريماس أحمد السيد صالح'},
+    {seat:33,name:'ريماس احمد محمد بيومي'},{seat:34,name:'ريناد عزمي محمد علي'},{seat:35,name:'زهراء بنت محمد بن عبدالجليل الفضل'},
+    {seat:36,name:'سدره اشرف نصري يوسف'},{seat:37,name:'سلمى احمد العلي'},{seat:38,name:'سلمى السيد محمد الصعيدي'},
+    {seat:39,name:'سلمى برك سعيد بامنقاء'},{seat:40,name:'سلمى ياسر ربيع محمد المراسي'},{seat:41,name:'سيرين سرميني'},
+    {seat:42,name:'شام وسيم أبو ضاهر'},{seat:43,name:'شذى وليد صالح محمد الزوبه'},{seat:44,name:'شهد بنت حسن بن محمد معصود'},
+    {seat:45,name:'شيخه محمد عبدالباسط باوزير'},{seat:46,name:'عائشة احمد سعود أبو العلا'}
+  ]},
+  // اللجنة الخامسة عشر - ثالث متوسط - الدور الثاني
+  {committee:15, floor:'الدور الثاني', grade:'الثالث المتوسط', students:[
+    {seat:47,name:'غدى انس فؤاد شاهين'},{seat:48,name:'غزيل بنت عبدالرحمن العجمي'},{seat:49,name:'لارا رائد صلاح عرنوس'},
+    {seat:50,name:'لارين فيصل محمد غالب'},{seat:51,name:'لامار أحمد عبدالعليم عبدالرحيم'},{seat:52,name:'لانا عكرمه ميسره طعمه'},
+    {seat:53,name:'لمار نورس محمد حمادة'},{seat:54,name:'ليان صالح سالم مديحج'},{seat:55,name:'ليلى بنت خالد بن محمد القحطاني'},
+    {seat:56,name:'لين محمود جميل احمد'},{seat:57,name:'مريم بنت فهد بن علي السبعان'},{seat:58,name:'مريم عبدالرحمن شعبان شعث'},
+    {seat:59,name:'ملاك خالد عبدالله حسن'},{seat:60,name:'منيرة بنت محمد بن سعد الخضير'},{seat:61,name:'ميس عبدالقادر عدي'},
+    {seat:62,name:'ميلاف بنت عايض بن مشبب الأحمري'},{seat:64,name:'نرجس أحمد أبو طوق'},{seat:65,name:'نهال نشوان احمد النوعه'},
+    {seat:66,name:'نورة بنت مدلول بن دلي العجمي'},{seat:67,name:'نوره بنت سند بن احمد الهاجري'},{seat:68,name:'وصايف محمد علي الجابري'},
+    {seat:69,name:'يارا بنت خالد بن محمد الربيع'},{seat:70,name:'يارا بنت عاصم بن احمد اليمنى'}
+  ]},
+  // اللجنة السادسة عشر - خاصة - غرفة النشاط
+  {committee:16, floor:'غرفة النشاط (لجنة خاصة)', grade:'ثاني وثالث متوسط', students:[
+    {seat:21,name:'ريتاج بنت عمر بن محمد باوزير',grade:'الثاني المتوسط'},
+    {seat:60,name:'ليلاس باسل جمال الشافعي',grade:'الثاني المتوسط'},
+    {seat:33,name:'كادي بنت أنس بن محمد جفري',grade:'الثالث المتوسط'},
+    {seat:63,name:'ناردين بنت محمد بن بريك المري',grade:'الثالث المتوسط'},
+    {seat:1,name:'أشجان قاسم محمد البيضاني',grade:'الثالث المتوسط'},
+    {seat:2,name:'فاطمة بنت سعود بن ناصر الخالدي',grade:'الثالث المتوسط'}
+  ]}
+];
+
+const commNames = {
+  1:'الأولى',2:'الثانية',3:'الثالثة',4:'الرابعة',5:'الخامسة',
+  6:'السادسة',7:'السابعة',8:'الثامنة',9:'التاسعة',10:'العاشرة',
+  11:'الحادية عشر',12:'الثانية عشر',13:'الثالثة عشر',14:'الرابعة عشر',
+  15:'الخامسة عشر',16:'السادسة عشر'
+};
+
+let currentTab = 'name';
+
+// Build committee buttons
+const grid = document.getElementById('commGrid');
+for(let i=1; i<=16; i++){
+  const c = allData.find(d=>d.committee===i);
+  const btn = document.createElement('button');
+  btn.className = 'comm-btn';
+  btn.innerHTML = `اللجنة ${commNames[i]}<span class="floor-label">${c.floor}</span>`;
+  btn.onclick = () => {
+    document.querySelectorAll('.comm-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    showCommittee(i);
+  };
+  grid.appendChild(btn);
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  if(tab==='name'){
+    document.querySelectorAll('.tab-btn')[0].classList.add('active');
+    document.getElementById('namePanel').classList.add('active');
+    document.getElementById('nameInput').value='';
+    showEmpty();
+  } else {
+    document.querySelectorAll('.tab-btn')[1].classList.add('active');
+    document.getElementById('commPanel').classList.add('active');
+    document.querySelectorAll('.comm-btn').forEach(b=>b.classList.remove('active'));
+    showEmpty();
+  }
+}
+
+function showEmpty(){
+  document.getElementById('resultsArea').innerHTML = `
+    <div class="empty-state">
+      <div class="empty-icon">📋</div>
+      <div class="empty-text">ابحثي باسمك أو اختاري اللجنة لعرض النتائج</div>
+    </div>`;
+}
+
+function searchByName(){
+  const q = document.getElementById('nameInput').value.trim();
+  if(q.length < 2){ showEmpty(); return; }
+  const results = [];
+  allData.forEach(comm => {
+    comm.students.forEach(s => {
+      if(s.name.includes(q)){
+        results.push({...s, committee:comm.committee, floor:comm.floor, grade:s.grade||comm.grade});
+      }
+    });
+  });
+  if(results.length===0){
+    document.getElementById('resultsArea').innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">🔎</div>
+        <div class="empty-text">لا توجد نتائج للبحث: "${q}"</div>
+      </div>`;
+    return;
+  }
+  // Group by committee
+  const byComm = {};
+  results.forEach(r=>{
+    if(!byComm[r.committee]) byComm[r.committee]=[];
+    byComm[r.committee].push(r);
+  });
+  let html = `<div class="results-header"><span class="results-title">نتائج البحث</span><span class="results-count">${results.length} طالبة</span></div>`;
+  Object.keys(byComm).forEach(commNum=>{
+    const c = allData.find(d=>d.committee==commNum);
+    html += buildCard(commNum, c.floor, c.grade, byComm[commNum], true);
+  });
+  document.getElementById('resultsArea').innerHTML = html;
+}
+
+function showCommittee(num){
+  const c = allData.find(d=>d.committee===num);
+  const html = `<div class="results-header"><span class="results-title">اللجنة ${commNames[num]}</span><span class="results-count">${c.students.length} طالبة</span></div>` +
+    buildCard(num, c.floor, c.grade, c.students, false);
+  document.getElementById('resultsArea').innerHTML = html;
+}
+
+function buildCard(commNum, floor, grade, students, highlight){
+  const c = allData.find(d=>d.committee==commNum);
+  const gradeDisplay = grade || c.grade;
+  let rows = '';
+  students.forEach(s=>{
+    const sGrade = s.grade || gradeDisplay;
+    rows += `<div class="student-row${highlight?' highlight':''}">
+      <div class="seat-num">${s.seat}</div>
+      <div class="student-info">
+        <div class="student-name">${s.name}</div>
+        <div class="student-class">${sGrade} · رقم الجلوس: ${s.seat}</div>
+      </div>
+    </div>`;
+  });
+  return `<div class="comm-card">
+    <div class="comm-card-header">
+      <div class="comm-card-title">اللجنة ${commNames[commNum]}</div>
+      <div class="comm-card-badge">${gradeDisplay}</div>
+    </div>
+    <div class="comm-card-location">📍 ${floor}</div>
+    <div class="student-list">${rows}</div>
+  </div>`;
+}
+</script>
+</body>
+</html>
